@@ -100,25 +100,20 @@ $('#back').onclick=()=>{
 };
 loadSections();
 (function(){
-  const NS='qiyas-alaqrab009',BASE='https://api.counterapi.dev/v1/'+NS+'/';
   const fmt=n=>Number(n).toLocaleString('ar-SA');
   const safeGet=(s,k)=>{try{return s.getItem(k)}catch{return null}};
   const safeSet=(s,k,v)=>{try{s.setItem(k,v)}catch{}};
-  async function hit(name,increment){
-    const r=await fetch(BASE+name+(increment?'/up':''));
-    if(!r.ok)throw Error('x');
-    const d=await r.json();
-    return d.count;
-  }
   async function run(){
     try{
       const newSession=!safeGet(sessionStorage,'omar-visit-counted');
       const newVisitor=!safeGet(localStorage,'omar-visitor-counted');
-      const [total,unique]=await Promise.all([hit('visits',newSession),hit('visitors',newVisitor)]);
+      const r=await fetch('/api/hit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({visit:newSession,visitor:newVisitor})});
+      if(!r.ok)throw Error('x');
+      const d=await r.json();
       if(newSession)safeSet(sessionStorage,'omar-visit-counted','1');
       if(newVisitor)safeSet(localStorage,'omar-visitor-counted','1');
-      document.getElementById('totalVisits').textContent=fmt(total);
-      document.getElementById('uniqueVisitors').textContent=fmt(unique);
+      document.getElementById('totalVisits').textContent=fmt(d.visits);
+      document.getElementById('uniqueVisitors').textContent=fmt(d.visitors);
       document.getElementById('visitStats').classList.remove('hidden');
     }catch{}
   }

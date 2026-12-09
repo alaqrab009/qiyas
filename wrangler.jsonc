@@ -1,0 +1,12 @@
+{
+  "name": "qiyas-sa",
+  "pages_build_output_dir": ".",
+  "compatibility_date": "2025-01-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "qiyas-visits",
+      "database_id": "1151619d-d1d0-45a7-a2b0-8bb3a3cfb763"
+    }
+  ]
+}
